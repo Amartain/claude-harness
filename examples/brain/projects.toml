@@ -1,0 +1,5 @@
+# One table per project. The installer makes <repo>/docs a junction to <brain>/<name>/docs.
+
+[weather-dashboard]
+repo = "C:/code/weather-dashboard"
+# type = "ml-cv"   # only for ML/CV projects: turns on /harness:ml-cv

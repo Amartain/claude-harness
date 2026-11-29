@@ -1,0 +1,4 @@
+date,project,plan,card,kind,model,estimate_min,actual_min
+2026-01-14,weather-dashboard,step-01,0,tooling,sonnet,30,35
+2026-01-14,weather-dashboard,step-01,1,app,sonnet,60,20
+2026-01-14,weather-dashboard,step-01,2,ui,sonnet,90,25

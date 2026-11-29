@@ -1,55 +1,156 @@
 # claude-harness
 
-A Claude Code harness: how one person works with Claude across every project, kept in one place.
+Everything I put on top of Claude Code so it works the way I work, in every project: rules, skills, hooks, a few
+tools, and a separate private "brain" where each project's memory lives.
 
-- **Rules** (`CLAUDE.md`): working agreements and a plain-writing style, imported into the global `~/.claude/CLAUDE.md`.
-- **Skills** (`/harness:<name>`), 18 in all:
-  - Workflow: `plan-step`, `build-card`, `baton`, `commit`, `retro`, `startup`, `learn`, `new-project`,
-    `new-rule`, `doc-edits`.
-  - Quality: `visual-check`, `licence-check` (assets, code, datasets, model weights), `library-check` (a library
-    call's contract against the installed version's source and docs), `python-conventions`,
-    `python-design-patterns`.
-  - ML/CV: `ml-cv`, defaults for data, models (custom or pretrained), training and evaluation. Used by projects
-    whose CLAUDE.md says `Project type: ml-cv`.
-  - Research and notes: `research-step` (literature research), `dev-journal` (learnings into the owner's own notes).
-- **Hooks**: the owner's start-up (open items once a day), an activity stamp, and a guard that asks before risky
-  commands (`git stash`, `git add -A`, force pushes, `sed -i`) and before touching credentials.
-- **Tools**: code map, file-length check, estimate log and calibration. Standard library only.
+> **Is it a harness?** Strictly speaking, Claude Code *is* the harness: the program that runs the model, gives it
+> tools and keeps it in a loop. This repo is everything I layered on top of that. But "harness" is what most
+> people call setups like this, so I went with it.
 
-It pairs with a private **brain** repo: one folder per project (its docs, decisions, plans and baton), the harness
-inbox, and the logs. The harness is read-only for Claude (an `ask` permission guards it); the brain is free to edit.
+---
 
-## Install in three steps
+## Why
 
-Needs Python 3.12+ (`py -3` on Windows) and Claude Code.
+I use Claude for most of my code. Out of the box, a few things kept biting me:
 
-1. Clone this repo, and make a brain folder (or clone yours) with `_harness/inbox.md` and `projects.toml`:
+- **It forgets.** Every session starts from zero. It re-asks things I already decided, or quietly decides them
+  differently this time.
+- **I repeated myself.** The same instructions (plan first, plain writing, test what you touch) copy-pasted into
+  every project, and the copies drifted apart. At one point three projects had three versions of the same rules.
+- **It edits its own rules.** Ask an agent to "remember" something and it rewrites your instructions with its
+  own guesses. Rules pile up, go stale, and nobody notices.
+- **Estimates were fantasy.** First guesses ran about 3x too long, visual work about 5x.
+- **I want to learn, not just ship.** Some parts I want to build myself, with Claude explaining, not doing.
 
-   ```toml
-   [myproject]
-   repo = "C:/path/to/myproject"
-   type = "ml-cv"   # optional: only for ML/CV projects
-   ```
+## Goals
 
-2. Run the installer. It is safe to run again, and `--dry-run` shows what it would change.
+- **One way of working**, written once, used by every project.
+- **Memory that survives sessions**: decisions, plans and a short hand-off note, in plain markdown.
+- **I stay in charge of the rules.** Claude proposes; I decide.
+- **The right model for the job**: Opus plans, Sonnet builds, Haiku does the small doc edits. Fewer tokens.
+- **Honest numbers**: every estimate is logged next to the real time, and the next plan is calibrated on that.
 
-   ```
-   py -3 tools/install.py --brain C:/path/to/brain
-   ```
+## How it works
 
-   It writes `~/.claude/harness.toml`, imports the rules into `~/.claude/CLAUDE.md`, adds the permissions to
-   `~/.claude/settings.json` (a `.bak` copy is kept), and links each project's `docs/` to its brain folder.
+### Two repos (three, counting the project)
 
-3. Paste the two `/plugin` commands it prints into Claude Code, then open a new session.
+```
+claude-harness/   (public, this repo)   HOW I work: rules, skills, hooks, templates, tools
+brain/            (private)             WHAT each project knows: decisions, plans, baton, logs
+my-project/       (any repo)            the code; its docs/ folder is a link into brain/my-project/docs
+```
 
-New project: `/harness:new-project`. Tests: `py -3 -m pytest`.
+The project repo only ever sees code. Its `docs/` is a junction into the brain, so notes and decisions never end up
+in the project's git history, but Claude finds them where it expects them.
 
-Optional: for `dev-journal`, run the installer with `--journal C:/path/to/notes` (a rerun keeps it), and keep a
-style guide in the brain at `_owner/journal-style.md`.
+See [`examples/brain/`](examples/brain/) for a small made-up brain with one project in it.
 
-Bigger harness changes (more than ~3 new files) arrive as a bundle in `<brain>/_harness/staged/<version>/`: read
-it, then run its `apply.py` (`--dry-run` first). It copies new files only and never overwrites.
+### The two rules everything else hangs on
 
-`plugin/skills/python-design-patterns` is third-party, under the MIT licence in its `SOURCE.md`.
+1. **The harness is read-only for Claude.** It can propose a change (one line in chat, plus an entry in the
+   brain's `_harness/inbox.md`). I read it, decide, and only then it gets edited. A permission rule enforces it.
+2. **The brain is free rein.** Claude writes and commits there without asking. Git history is the safety net.
 
-No licence: this is a personal harness, shared as an example. Ask me if you want to reuse part of it.
+### A session, start to end
+
+1. **Start-up hook**: once a day it tells me what's waiting on me (harness proposals, open questions).
+2. **Baton**: Claude reads `docs/handoff.md`, a note under 25 lines: where we are, what's green, the one next
+   thing to do, what not to touch.
+3. **Plan** (`/harness:plan-step`, Opus, in plan mode): a short brief for me, then closed "cards" with calibrated
+   time estimates. Anything undecided goes to my question list, not into a card.
+4. **Build** (`/harness:build-card`, Sonnet): card by card, checks run, boxes ticked, real minutes logged.
+5. **Retro** (`/harness:retro`) when a plan is done: real vs estimated time, and what we learned goes where it
+   belongs (`/harness:learn`).
+6. **Baton** (`/harness:baton`): overwrite the hand-off note, commit the brain. Next session picks it up from there.
+
+### What's in here
+
+**Rules**: [`CLAUDE.md`](CLAUDE.md). The working agreements and a plain-writing style. The installer imports it
+into your global `~/.claude/CLAUDE.md`, so every project gets it.
+
+**Skills** (`/harness:<name>`), 18 of them:
+
+| Group | Skills |
+|---|---|
+| The loop | `plan-step`, `build-card`, `baton`, `retro`, `startup` |
+| Keeping it tidy | `learn` (route a lesson to the right place), `new-rule` (the check before any "always/never"), `doc-edits`, `commit`, `new-project` |
+| Quality | `visual-check` (look at the screen, not just the tests), `licence-check` (assets, code, datasets, model weights), `library-check` (a call's contract vs the installed version), `python-conventions`, `python-design-patterns` |
+| ML / CV | `ml-cv`: defaults for data, models, training and evaluation, for projects marked `Project type: ml-cv` |
+| Research and notes | `research-step` (literature research: find, pick five, compare, find the gaps), `dev-journal` (learnings into your own notes, in your own style) |
+
+**Hooks**: the daily start-up, an activity stamp, and a guard that asks before risky commands (`git stash`,
+`git add -A`, force pushes, `sed -i`) or before touching credentials.
+
+**Tools** (standard library only): a code map, a file-length check, the estimate log and its calibration.
+
+**Templates**: the baton, plan, decisions, owner questions and harness inbox files that new projects start from.
+
+---
+
+## Install
+
+Needs **Windows** (for now: it uses `py` and `mklink /J` junctions), **Python 3.12+** and **Claude Code**.
+
+**1. Clone this repo and make a brain.** The quickest start is copying [`examples/brain/`](examples/brain/)
+somewhere private and making it a git repo. At minimum it needs `_harness/inbox.md` and `projects.toml`:
+
+```toml
+[myproject]
+repo = "C:/path/to/myproject"
+type = "ml-cv"   # optional: only for ML/CV projects
+```
+
+**2. Run the installer.** Safe to run again; `--dry-run` shows what it would change first.
+
+```
+py -3 tools/install.py --brain C:/path/to/brain
+```
+
+It writes `~/.claude/harness.toml`, imports the rules into `~/.claude/CLAUDE.md`, adds permissions to
+`~/.claude/settings.json` (keeping a `.bak`), and links each project's `docs/` to its brain folder.
+
+Optional: `--journal C:/path/to/notes` for `dev-journal`, plus a style guide in the brain at
+`_owner/journal-style.md`.
+
+**3. Add the plugin.** The installer prints two commands. In the terminal app, paste them into Claude Code:
+
+```
+/plugin marketplace add C:/path/to/claude-harness
+/plugin install harness@claude-harness
+```
+
+In the VS Code extension there's no `/plugin` menu. Run the same steps with the extension's own `claude.exe`
+(in `~/.vscode/extensions/anthropic.claude-code-<version>-win32-x64/resources/native-binary/`):
+`claude.exe plugin marketplace add <path>`, then `claude.exe plugin install harness@claude-harness`.
+
+Then open a new session. New project: `/harness:new-project`.
+
+### Updating
+
+Bump `plugin/.claude-plugin/plugin.json` with every change to `plugin/` (Claude Code caches the plugin by
+version, so an unbumped change never arrives). Then `/plugin update` (or `claude.exe plugin update ...`).
+
+Bigger changes (more than ~3 new files) arrive as a bundle in the brain's `_harness/staged/<version>/`. Read it,
+then run its `apply.py` (`--dry-run` first). It only copies new files and never overwrites.
+
+Tests: `py -3 -m pytest`.
+
+---
+
+## Where the ideas came from
+
+- **Splitting the harness from the knowledge** (how I work vs what each project knows) is Protex AI's idea. They
+  showed it at their Budapest meetup
+  [*Harness Engineering, Safe Agents, and Computer Vision*](https://www.meetup.com/protex-ai-budapest/events/317268433/)
+  (17 Nov 2026), and it's what got this repo started.
+- **The rest, on top of and before that**, comes from Anthropic's own Claude Code docs and guidance, and from my
+  own habits: how I plan, take notes and learn, and lots of trial and error with Claude.
+
+---
+
+## Status
+
+A personal setup, shared as an example. It's opinionated and Windows-only, and it changes as I learn what works.
+No licence: if you want to reuse a part of it, ask me.
+
+`plugin/skills/python-design-patterns` is third-party, MIT, see its `SOURCE.md`.
