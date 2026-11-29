@@ -2,6 +2,15 @@
 
 The plugin's version is in `plugin/.claude-plugin/plugin.json`. After a bump, run `/plugin update` in Claude Code.
 
+## 0.3.5 · 2026-11-29
+
+- New skill `grow`: projects grow in stages (one script, flat modules, a package, several packages) and move up
+  one stage only when the current one gets messy or reuse needs it; each move is logged as a decision.
+  `plan-step` runs it when a plan would add a file or a folder.
+- New skill `close`: Claude raises a session close in one line (plan done, nothing left to act on, switching topic,
+  long context); after the owner's yes it runs the ritual: lessons, retro, journal offer, queue tidy, project
+  commit (ask), harness commit and plugin update, baton, ping cron off, one-table report.
+
 ## 0.3.4 · 2026-11-29
 
 - README rewritten (what, why, goals, how, install, where the ideas came from) and a made-up example brain in

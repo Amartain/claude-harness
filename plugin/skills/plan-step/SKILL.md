@@ -13,7 +13,8 @@ Template: `../../templates/plan.md` (relative to this skill's folder).
    small details yourself.
 3. Write the brief (up to 15 lines): Why, You'll see, You decided, Assumed, Out of scope, Estimate.
 4. Write closed cards. Anything undecided goes to the project's owner-queue as a `- [ ]` item, not into a card.
-   A card that touches one of the project's learning areas is marked **owner builds**.
+   A card that touches one of the project's learning areas is marked **owner builds**. A plan that would add a
+   file or a folder runs `/harness:grow` first.
 5. **Estimate.** Guess each card's nominal minutes and give it a kind (app, ui, docs, tooling, harness). GPU
    training runs get their own estimate with kind `experiment`, separate from the card that builds them. Run
    `py -3 <harness>/tools/calibrate.py` and divide by the kind's factor. Keep the nominal number in the card (the

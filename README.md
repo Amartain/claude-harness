@@ -68,11 +68,11 @@ See [`examples/brain/`](examples/brain/) for a small made-up brain with one proj
 **Rules**: [`CLAUDE.md`](CLAUDE.md). The working agreements and a plain-writing style. The installer imports it
 into your global `~/.claude/CLAUDE.md`, so every project gets it.
 
-**Skills** (`/harness:<name>`), 18 of them:
+**Skills** (`/harness:<name>`), 20 of them:
 
 | Group | Skills |
 |---|---|
-| The loop | `plan-step`, `build-card`, `baton`, `retro`, `startup` |
+| The loop | `plan-step`, `build-card`, `baton`, `retro`, `startup`, `close` (suggests ending a session, then runs the closing ritual), `grow` (one script first, move up a stage only when it gets messy) |
 | Keeping it tidy | `learn` (route a lesson to the right place), `new-rule` (the check before any "always/never"), `doc-edits`, `commit`, `new-project` |
 | Quality | `visual-check` (look at the screen, not just the tests), `licence-check` (assets, code, datasets, model weights), `library-check` (a call's contract vs the installed version), `python-conventions`, `python-design-patterns` |
 | ML / CV | `ml-cv`: defaults for data, models, training and evaluation, for projects marked `Project type: ml-cv` |
