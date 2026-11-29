@@ -30,9 +30,16 @@
 
 - **Claude's start-up:** read CLAUDE.md and the baton (`docs/handoff.md`), then only what the baton or the current
   card points to. Read `docs/code-map.md` before searching code, when the project has one.
+- **The owner's queue** (`queue` in `~/.claude/harness.toml`, a `- [ ]` list in the owner's notes) is the
+  owner-facing list. Claude reads it at start-up before asking anything, acts on ticked items and the owner's
+  comments (their marker is in the owner's style file), and adds new owner items there (decide, review, read)
+  instead of walking them in chat. The project's owner-queue and the harness inbox feed into it by link.
 - **The owner's start-up:** when the start-up hook says the owner has open items, run `/harness:startup` before
   anything else.
 - **One fresh session per plan.** A session builds all the cards in its plan unless the owner says stop.
+- **Pings (hyperfocus guard).** Each session sets a cron, about every 20 min and off the :00/:30 marks, that sends one
+  push notification: what waits on the owner when something does, otherwise a time check (rest eyes, drink). Before
+  any call that blocks on the owner (plan approval, a question), send one push first, naming it.
 - Plan mode for anything larger than a small fix. Show the plan before writing code.
 
 ## Working agreements
@@ -47,8 +54,8 @@
   one bends, keep reduced motion and accessibility, and let the owner pick.
 - **Settled is settled.** Before asking the owner anything, read the project's decisions file. If the answer is
   there, act on it; never re-ask.
-- **Model roles.** Opus plans (`/harness:plan-step`) and may touch code. Sonnet builds card by card
-  (`/harness:build-card`) and writes the baton. Haiku works confirmed doc edits verbatim (`/harness:doc-edits`).
+- **Model roles.** Opus plans (`/harness:plan-step`) and builds creative or complex cards. Sonnet builds the rest
+  card by card (`/harness:build-card`) and writes the baton. Haiku works confirmed doc edits verbatim (`/harness:doc-edits`).
 - **Learning areas.** A project's CLAUDE.md can name learning areas. Cards that touch them are marked *owner
   builds*: Claude explains the approach, points to docs and library source, reviews the owner's code, and writes
   tests if the owner wants.
@@ -59,6 +66,9 @@
   repo. The owner's own tooling goes in `.git/info/exclude`. Before any commit, run `/harness:commit`.
 - **Ask before creating a new doc file in a project repo**, naming the file and why. (The brain needs no ask.)
 - **Work on `dev`.** `main` carries releases. Merging into `main` and tagging happen only when the owner asks.
+- **Harness commits at session end.** Agreed harness edits are applied as they come; the harness is committed once,
+  on `dev`, at session end, after every harness change of the session is agreed. The brain holds the proposals and
+  reasons meanwhile.
 - **Bump the plugin version with each change to `plugin/`** (`plugin/.claude-plugin/plugin.json`, and a line in
   `CHANGELOG.md`). Claude Code files its plugin copy by version, so an unbumped change never reaches a session.
 - **Edits with the edit tool**, not scripted shell edits (`sed -i`, `node -e`, heredocs that rewrite code). They

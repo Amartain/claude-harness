@@ -42,6 +42,9 @@ walked with the owner (`<brain>/_harness/decisions.md`, 2026-11-27).
 - **Sorted file lists** before any seeded split (`sorted(os.listdir(...))`).
 - **Bad files.** A pre-flight scan opens every file once, writes a manifest of good files and a report of bad ones;
   the dataset is built from the manifest. Never substitute another sample silently.
+- **Video and sequences.** The first data look measures each frame against its neighbour (changed-pixel fraction,
+  repeated burned-in timestamps), not only brightness and colour: encoders double frames and recorders freeze. A
+  finding is stated after it is measured; thumbnails mislead.
 - **Augmentation.** Training split only. Joint transforms, so image and mask get the same random operation. Choose
   each augmentation from what the task is invariant to, and record why. Look at a page of augmented samples first.
 

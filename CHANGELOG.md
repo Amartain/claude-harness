@@ -2,6 +2,18 @@
 
 The plugin's version is in `plugin/.claude-plugin/plugin.json`. After a bump, run `/plugin update` in Claude Code.
 
+## 0.3.4 · 2026-11-29
+
+- README rewritten (what, why, goals, how, install, where the ideas came from) and a made-up example brain in
+  `examples/brain/`.
+- Model roles: Opus also builds creative or complex cards.
+- Pings (hyperfocus guard): a ~20 min push-notification cron per session, and one push before any blocking call.
+- `ml-cv`: video and sequences, compare each frame with its neighbour in the first data look; measure before
+  stating a finding.
+- The owner's queue (`queue` in `~/.claude/harness.toml`): read at start-up before asking anything; new owner items
+  go there instead of into chat. `startup` handles it first. `install.py` keeps the `queue` key on a rerun (test).
+- Harness commits at session end, once every harness change of the session is agreed.
+
 ## 0.3.3 · 2026-11-28
 
 - `install.py --journal PATH` writes the `journal` key; a rerun keeps an existing one (it used to overwrite

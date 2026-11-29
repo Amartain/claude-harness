@@ -2,7 +2,8 @@
 
     py -3 tools/install.py [--brain PATH] [--journal PATH] [--dry-run]
 
-1. ~/.claude/harness.toml       where the harness, the brain and the journal are (keeps an existing journal)
+1. ~/.claude/harness.toml       where the harness, the brain, the journal and the owner's queue are (keeps existing
+                                 journal and queue keys)
 2. ~/.claude/CLAUDE.md          imports the harness rules and the brain's machine notes
 3. ~/.claude/settings.json      ask before editing the harness; the brain is free to edit
 4. <project>/docs junctions     one per project in the brain's projects.toml
@@ -64,14 +65,19 @@ def merge_permissions(settings: dict[str, Any], brain: Path) -> dict[str, Any]:
     return settings
 
 
+OPTIONAL_KEYS = ("journal", "queue")  # set by hand or by flags; a rerun must not drop them
+
+
 def harness_toml(brain: Path, journal: Path | None, existing: str = "") -> str:
-    """The harness.toml text. Keeps an existing `journal` key when no new one is given."""
-    if journal is None and existing:
-        old = tomllib.loads(existing).get("journal")
-        journal = Path(old) if old else None
-    text = f'harness = "{HARNESS.as_posix()}"\nbrain = "{brain.as_posix()}"\n'
+    """The harness.toml text. Keeps existing optional keys (journal, queue) unless a new value is given."""
+    old = tomllib.loads(existing) if existing else {}
+    optional = {key: old[key] for key in OPTIONAL_KEYS if old.get(key)}
     if journal is not None:
-        text += f'journal = "{journal.as_posix()}"\n'
+        optional["journal"] = journal.as_posix()
+    text = f'harness = "{HARNESS.as_posix()}"\nbrain = "{brain.as_posix()}"\n'
+    for key in OPTIONAL_KEYS:
+        if key in optional:
+            text += f'{key} = "{Path(optional[key]).as_posix()}"\n'
     return text
 
 

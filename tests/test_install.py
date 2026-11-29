@@ -23,6 +23,11 @@ def test_harness_toml_keeps_existing_journal_on_rerun() -> None:
     assert 'journal = "C:/Users/x/notes"' in install.harness_toml(Path("C:/b"), None, existing)
 
 
+def test_harness_toml_keeps_existing_queue_on_rerun() -> None:
+    existing = 'harness = "C:/h"\nbrain = "C:/b"\nqueue = "C:/Users/x/notes/ZZZ Queue.md"\n'
+    assert 'queue = "C:/Users/x/notes/ZZZ Queue.md"' in install.harness_toml(Path("C:/b"), None, existing)
+
+
 def test_harness_toml_new_journal_wins_and_none_without() -> None:
     existing = 'journal = "C:/old"\n'
     assert 'journal = "C:/new"' in install.harness_toml(Path("C:/b"), Path("C:/new"), existing)

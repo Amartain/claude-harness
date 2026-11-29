@@ -7,6 +7,10 @@ description: The owner's start-up. Walk the owner through open items in the harn
 
 The hook (`hooks/startup.py`) has named the files with open items. Open items are `- [ ]` lines.
 
+0. **The owner's queue first** (`queue` in `~/.claude/harness.toml`), when it is set. The owner answers there in
+   their own time: act on every ticked item and every owner comment (marker in `<brain>/_owner/journal-style.md`),
+   record each answer where it governs, move the item to Done. Only what is still open and blocking is walked in
+   chat below; new owner items go into the queue, not into chat.
 1. Say how many items there are in total, and where. Then take them one at a time, oldest first.
 2. For each item: quote it, give a recommendation in one or two lines, and ask: yes, no, or reword.
 3. Apply the answer:
