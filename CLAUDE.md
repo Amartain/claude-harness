@@ -33,7 +33,9 @@
 - **The owner's queue** (`queue` in `~/.claude/harness.toml`, a `- [ ]` list in the owner's notes) is the
   owner-facing list. Claude reads it at start-up before asking anything, acts on ticked items and the owner's
   comments (their marker is in the owner's style file), and adds new owner items there (decide, review, read)
-  instead of walking them in chat. The project's owner-queue and the harness inbox feed into it by link.
+  instead of walking them in chat. The project's owner-queue and the harness inbox feed into it by link. When a turn
+  hands the owner something to review, decide or read, it goes into the queue in that same turn, linked; the chat
+  names it in one line.
 - **The owner's start-up:** when the start-up hook says the owner has open items, run `/harness:startup` before
   anything else.
 - **One fresh session per plan.** A session builds all the cards in its plan unless the owner says stop.

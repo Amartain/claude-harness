@@ -2,6 +2,13 @@
 
 The plugin's version is in `plugin/.claude-plugin/plugin.json`. After a bump, run `/plugin update` in Claude Code.
 
+## 0.3.6 · 2026-11-29
+
+- `close` step 4: Done keeps only the current day; older Done items and finished harness inbox items move to
+  weekly archive files named by ISO week, looked up by date and never read at start-up.
+- CLAUDE.md (not the plugin): a turn that hands the owner something to review, decide or read puts it in the queue
+  in that same turn.
+
 ## 0.3.5 · 2026-11-29
 
 - New skill `grow`: projects grow in stages (one script, flat modules, a package, several packages) and move up
