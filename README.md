@@ -11,7 +11,7 @@ tools, and a separate private "brain" where each project's memory lives.
 
 ## Why
 
-I use Claude for most of my code. Out of the box, a few things kept biting me:
+I use Claude for most of my code these days. Out of the box, a few things kept biting me:
 
 - **It forgets.** Every session starts from zero. It re-asks things I already decided, or quietly decides them
   differently this time.
@@ -27,7 +27,7 @@ I use Claude for most of my code. Out of the box, a few things kept biting me:
 - **One way of working**, written once, used by every project.
 - **Memory that survives sessions**: decisions, plans and a short hand-off note, in plain markdown.
 - **I stay in charge of the rules.** Claude proposes; I decide.
-- **The right model for the job**: Opus plans, Sonnet builds, Haiku does the small doc edits. Fewer tokens.
+- **The right model for the job**: Opus plans and for anything creative / complex, Sonnet builds, Haiku does the small doc edits. Fewer tokens.
 - **Honest numbers**: every estimate is logged next to the real time, and the next plan is calibrated on that.
 
 ## How it works
@@ -58,7 +58,7 @@ See [`examples/brain/`](examples/brain/) for a small made-up brain with one proj
    thing to do, what not to touch.
 3. **Plan** (`/harness:plan-step`, Opus, in plan mode): a short brief for me, then closed "cards" with calibrated
    time estimates. Anything undecided goes to my question list, not into a card.
-4. **Build** (`/harness:build-card`, Sonnet): card by card, checks run, boxes ticked, real minutes logged.
+4. **Build** (`/harness:build-card`, Opus / Sonnet): card by card, checks run, boxes ticked, real minutes logged.
 5. **Retro** (`/harness:retro`) when a plan is done: real vs estimated time, and what we learned goes where it
    belongs (`/harness:learn`).
 6. **Baton** (`/harness:baton`): overwrite the hand-off note, commit the brain. Next session picks it up from there.
