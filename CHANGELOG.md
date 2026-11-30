@@ -2,6 +2,17 @@
 
 The plugin's version is in `plugin/.claude-plugin/plugin.json`. After a bump, run `/plugin update` in Claude Code.
 
+## 0.3.8 · 2026-11-30
+
+- New skill `readable-code` (any language): names first, comments only where a name can't say it, a blank line
+  per step, one thing per line. Constants bare under group headers; their origin goes in reports and docs.
+  `python-conventions` points to it.
+
+## 0.3.7 · 2026-11-30
+
+- `ml-cv` Data: every number has an origin (measured, library default, or picked; picked ones listed to measure).
+- `grow` At the start: how to review a stage-1 scope (smallest atomic version, the stage-1 model is the dummy).
+
 ## 0.3.6 · 2026-11-29
 
 - `close` step 4: Done keeps only the current day; older Done items and finished harness inbox items move to

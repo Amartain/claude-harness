@@ -45,6 +45,9 @@ walked with the owner (`<brain>/_harness/decisions.md`, 2026-11-27).
 - **Video and sequences.** The first data look measures each frame against its neighbour (changed-pixel fraction,
   repeated burned-in timestamps), not only brightness and colour: encoders double frames and recorders freeze. A
   finding is stated after it is measured; thumbnails mislead.
+- **Every number has an origin.** Each threshold or constant in an analysis, pipeline or report is labelled measured
+  (say how: histogram gap, count, plot read by eye), library default (say where: signature, header or docs) or
+  picked; picked ones are listed to be measured later.
 - **Augmentation.** Training split only. Joint transforms, so image and mask get the same random operation. Choose
   each augmentation from what the task is invariant to, and record why. Look at a page of augmented samples first.
 

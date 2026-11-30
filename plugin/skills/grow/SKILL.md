@@ -23,6 +23,9 @@ The repo shows the stage. Nothing records it, so nothing goes stale. `tests/` do
    it, and the timeline. Ask. Writing it is the owner's best way to find the project's shape. Seeing first what
    is possible can be the better call. An existing project gets its stage-1 scope written down instead of a script.
 2. Either way, the stage-1 scope names one question the script answers, its input and its output.
+   Reviewing a stage-1 scope: judge whether it is the smallest atomic version and picked the most important parts,
+   not whether it spells out what the brief already fixes. The stage-1 model is the dummy on purpose: it does the
+   work and becomes the baseline later stages must beat by enough.
 3. One line in the decisions file: the rough estimate, "probably stage N, because ...". It is a guess, not a
    ceiling. The steps show the real stage.
 

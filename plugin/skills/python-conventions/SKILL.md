@@ -6,7 +6,7 @@ description: The owner's Python conventions - Google docstrings, type hints, PEP
 # Python conventions
 
 Defaults with reasons, walked with the owner (`<brain>/_harness/decisions.md`, 2026-11-27). A project's decisions
-file overrides them.
+file overrides them. Naming, spacing and comments for human readers: `/harness:readable-code`.
 
 ## Docstrings: Google style
 
