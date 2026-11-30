@@ -2,6 +2,11 @@
 
 The plugin's version is in `plugin/.claude-plugin/plugin.json`. After a bump, run `/plugin update` in Claude Code.
 
+## 0.3.9 · 2026-11-30
+
+- `readable-code`: DataFrames get one name per state (`<what>_df`, a filter makes a new table, no name reassigned
+  in a later notebook cell).
+
 ## 0.3.8 · 2026-11-30
 
 - New skill `readable-code` (any language): names first, comments only where a name can't say it, a blank line

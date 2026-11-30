@@ -12,6 +12,12 @@ should never have to reverse-engineer it. These are defaults: break one when the
 `idx`. Names that are standard in the field or library need no comment either (`num_epochs`, `lr`, `x, y, w, h`,
 `bbox`, `logits`). Single letters only for short loops and well-known maths.
 
+**DataFrames: one name per state.** Name each table by what its rows hold and what was filtered, with a `_df` suffix
+(`scene_stats_df`, `no_noise_stats_df`), not bare `df`. A filter or transform makes a new named table instead of
+reassigning the old one: earlier cells still rerun, any earlier state stays reachable, and two states can be
+compared side by side (`describe()` before and after a filter). In a notebook, don't reassign a name in a later
+cell; a one-off example gets a prefix (`example_grey`).
+
 **Comments where the name can't say it.** A short comment above a multi-line step names the step
 (`# forward pass`). A comment says *why* when the code can't (`# the previous epoch may end in .eval() mode`).
 A variable gets a comment only when its name can't carry it: a unit, a shape, a convention (`# (B, 3, H, W)`,
