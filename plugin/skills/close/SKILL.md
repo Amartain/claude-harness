@@ -21,7 +21,9 @@ Skip a step that has nothing to do. Say which ones ran.
    when they happen; this step catches what's left.
 3. **Plan finished:** `/harness:retro`.
 4. **Journal.** The session taught the owner something reusable: offer `/harness:dev-journal` once.
-5. **Owner's queue and harness inbox.** Finished items move to Done with the date. Done items from earlier days
+5. **Owner's queue and harness inbox.** First a clean-up: read every open item against what this session did. An
+   item that is done, overtaken by a later decision, or worded for a state that no longer holds is ticked,
+   rewritten or removed, so the queue matches today. Finished items move to Done with the date. Done items from earlier days
    move, verbatim, to the week's archive file next to the queue, named by ISO week (`<queue name> archive
    2026-W48.md`, Monday to Sunday). Finished harness inbox items go the same way, to `<brain>/_harness/archive/
    <YYYY>-W<ww>.md`. The archives are looked up by date, never read at start-up. Anything new for the owner is

@@ -2,6 +2,7 @@
 
 Harness inbox: shown in the owner's first session of the day, in any project.
 A project's owner-queue: shown in the first session of the day in that project.
+The owner's queue (`queue` in harness.toml): its Read count and items due soon, in the first session of the day.
 Prints a note for Claude (stdout becomes session context) only when something is open and not yet shown today.
 """
 
@@ -10,6 +11,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import owner_queue
 from day import count_open, is_new_day
 from store import (
     STATE_PATH,
@@ -51,6 +53,11 @@ def run(payload: dict[str, object], brain: Brain, state_path: Path, now: datetim
         if queue_open and due(project.name):
             lines.append(f"- {queue_open} open in {project.name}'s owner-queue: {project.queue.as_posix()}")
             shown[project.name] = now.isoformat()
+    if brain.owner_queue is not None and due("_queue"):
+        queue_lines = owner_queue.summary(read_text(brain.owner_queue), now.date())
+        if queue_lines:
+            lines.extend(f"- Owner queue › {line}" for line in queue_lines)
+            shown["_queue"] = now.isoformat()
 
     state["shown"] = shown
     state["last_activity"] = now.isoformat()

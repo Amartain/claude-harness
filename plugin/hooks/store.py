@@ -23,6 +23,7 @@ class Project:
 @dataclass(frozen=True)
 class Brain:
     root: Path
+    owner_queue: Path | None = None  # `queue` in harness.toml, the owner's one list
 
     @property
     def inbox(self) -> Path:
@@ -55,7 +56,8 @@ class Brain:
 
 def load_brain(config_path: Path = CONFIG_PATH) -> Brain:
     data = tomllib.loads(config_path.read_text(encoding="utf-8"))
-    return Brain(root=Path(data["brain"]))
+    queue = data.get("queue")
+    return Brain(root=Path(data["brain"]), owner_queue=Path(queue) if queue else None)
 
 
 def match_project(cwd: Path, projects: list[Project]) -> Project | None:

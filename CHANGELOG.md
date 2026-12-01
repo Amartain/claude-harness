@@ -2,6 +2,15 @@
 
 The plugin's version is in `plugin/.claude-plugin/plugin.json`. After a bump, run `/plugin update` in Claude Code.
 
+## 0.4.1 · 2026-12-01
+
+- NO FOMO, start-up hook: in the first session of the day it names the owner's queue (`queue` in harness.toml):
+  open Read items (flagged over the cap of 30) and open items marked `(due DD-MM)` that are overdue or due within
+  2 days. New `owner_queue.py` + tests. Part of the 0.4.0 NO FOMO work; its own version because the plugin cache
+  only refreshes on a bump.
+- `close` step 5 starts with a queue clean-up: every open item is checked against the session; done, overtaken or
+  stale items are ticked, rewritten or removed.
+
 ## 0.4.0 · 2026-12-01
 
 - New skill `bug-hunt`: the owner's debugging routine, modelled on backpropagation (start at the error in the

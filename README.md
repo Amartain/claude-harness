@@ -101,7 +101,7 @@ into your global `~/.claude/CLAUDE.md`, so every project gets it.
 
 **Debugging like backpropagation.** `bug-hunt` is built on the analogy I find the most fitting. A neural network learns by backpropagation: it starts at the error in its output and passes it backwards, layer by layer, to find which part caused it. I debug the same way. I start at the wrong value, step one hop back to where it came from, and check it there. If it's still wrong, I step back again. The first hop where the value is right marks the spot: the bug sits between that hop and the next one. The alternative is guessing a cause, patching it and rerunning, which is guessing forwards, and that's where hours go.
 
-**Hooks**: the daily start-up, an activity stamp, and a guard that asks before risky commands (`git stash`,
+**Hooks**: the daily start-up (open items, the Read count, anything due in the next 2 days), an activity stamp, and a guard that asks before risky commands (`git stash`,
 `git add -A`, force pushes, `sed -i`) or before touching credentials.
 
 **Tools** (standard library only): a code map, a file-length check, the estimate log and its calibration.
