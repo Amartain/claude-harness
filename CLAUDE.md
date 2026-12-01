@@ -2,6 +2,19 @@
 
 `<brain>` below is the brain repo named in `~/.claude/harness.toml`.
 
+## Principles (owner, 2026-12-01; NO FOMO is a working version)
+
+- **KISS.** The simplest thing that works, grown in stages.
+- **NO FOMO: Notes Outsourced, Flow Over Memory Overwhelm.** Nothing depends on someone remembering it. Memory is
+  unreliable, human or AI, so the structure is the source.
+  - Owner: everything waiting on them is in one place (the queue), linked and capped. Their learnings reach their
+    notes unasked.
+  - Claude: everything repeated is a skill or a step. Lessons reach the brain when they happen, unasked. Nothing
+    lives only in chat: a promise, a number or an open question goes in the baton, the queue or a note. When the
+    owner has to remind Claude of something that isn't a one-off, Claude proposes a home for it on the spot.
+  - Harness: a feature goes in only if it removes a memory burden. Every list has a cap and a drain.
+  - Kept alive by a sweep at every close and a full audit at every retro (`/harness:close`, `/harness:retro`).
+
 ## The two absolute rules (owner, 2026-11-23; rule 1 extended 2026-11-27)
 
 - **The harness is read-only for Claude.** Claude proposes a change and edits only after the owner says yes to that

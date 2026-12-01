@@ -35,6 +35,7 @@ walked with the owner (`<brain>/_harness/decisions.md`, 2026-11-27).
 
 ## Data
 
+- **Explore first.** Before choosing a method for any data, `/harness:eda`.
 - **Seeding.** One seed constant. Seed `torch`, `numpy` and `random` from it. Give the split and the train loader
   their own `torch.Generator()` and a `seed_worker` `worker_init_fn` (PyTorch reproducibility note).
   `torch.manual_seed()` returns the *global* generator, so passing it shares one stream with model init.

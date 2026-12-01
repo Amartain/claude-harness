@@ -1,5 +1,7 @@
 # Baton · YYYY-MM-DD
 
+NEXT   fresh session: <the job, plan file>; suggested model <Opus/Sonnet/Haiku> because <why>. Owner picks.
+
 NOW    step N · slice k/m <name> → docs/plans/step-NN.md
 GREEN  poe check @ <sha> (<which checks ran>)
 DO     <one next action>

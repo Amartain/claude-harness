@@ -2,6 +2,23 @@
 
 The plugin's version is in `plugin/.claude-plugin/plugin.json`. After a bump, run `/plugin update` in Claude Code.
 
+## 0.4.0 · 2026-12-01
+
+- New skill `bug-hunt`: the owner's debugging routine, modelled on backpropagation (start at the error in the
+  output and pass it backwards, hop by hop, until the hop where the value is right; then real library source,
+  then fresh eyes after two dead ends) in three modes: Follow, Coach, Co-worker (a sealed trace, then compare notes). Claude's
+  own bugs escalate to the owner after two failed attempts. Lessons go to both the owner's notes and the brain.
+
+- NO FOMO (working version): a Principles section in CLAUDE.md (KISS + NO FOMO, on three levels: owner, Claude,
+  harness) and in the README. `close` opens with a NO FOMO sweep (reminders, chat-only items, list caps; old idea
+  items become proposal notes). `retro` runs the full audit (`<brain>/_harness/no-fomo-audit.md`). The baton's
+  first line is NEXT: the next job and a suggested model; the owner picks.
+
+- New skill `eda`: raw data first, the owner's notebook style, one example before the loop, a claim is a finding
+  only after its check ran, a summary with findings and number origins. `ml-cv` Data points to it.
+- New skill `written-for-humans`: tone and structure for reports, hand-overs, READMEs and guides (not emails).
+  Name the reader first, generated numbers apart from hand-written text, scale to the project.
+
 ## 0.3.9 · 2026-11-30
 
 - `readable-code`: DataFrames get one name per state (`<what>_df`, a filter makes a new table, no name reassigned

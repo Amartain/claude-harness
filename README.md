@@ -30,6 +30,26 @@ I use Claude for most of my code these days. Out of the box, a few things kept b
 - **The right model for the job**: Opus plans and for anything creative / complex, Sonnet builds, Haiku does the small doc edits. Fewer tokens.
 - **Honest numbers**: every estimate is logged next to the real time, and the next plan is calibrated on that.
 
+## The biggest lesson: NO FOMO
+
+**N**otes **O**utsourced, **F**low **O**ver **M**emory **O**verwhelm.
+
+It started with forgetting my own way of working. I grow code in stages, one script first, and I debug by reading backwards from the wrong value, like backpropagation (more under `bug-hunt` below). Halfway through a project I noticed I had stopped doing both, because nothing reminded me. Claude forgot the same way: lessons from one session were gone in the next unless I remembered to say "save that".
+
+If I have to remember to tell Claude something at the start or the end of every session, the workflow isn't doing its job. So the rule became: **nobody keeps anything in their head, not me, not Claude. The structure keeps it.** Memory, human or AI, is unreliable. A queue, a skill or a checklist is not.
+
+On every level:
+
+| Level | What it means here |
+|---|---|
+| Me | One queue holds everything waiting on me, linked and capped, so I see it all in one place and never wonder what I missed. My learnings land in my own notes without my asking. |
+| Claude | Anything repeated is a skill (how I explore data, how I grow code, closing a session, my debugging routine). Lessons are saved when they happen. Nothing lives only in chat: a promise or an open question goes in the hand-off note or the queue. |
+| The harness | A feature goes in only if it takes something off someone's mind. Every list has a cap and a place where the overflow goes, so the lists themselves don't become the overwhelm. |
+
+It stays alive through two checks. A short sweep at every session close asks: what did I have to remind Claude of, what is still only in chat, and is a list over its cap? A full audit at the end of every plan walks the whole workflow and asks, at each moment, "who has to remember something here?".
+
+Together with KISS (the simplest thing that works), it's the base everything else stands on. It's still a working version, and it changes as I find new gaps.
+
 ## How it works
 
 ### Two repos (three, counting the project)
@@ -68,15 +88,18 @@ See [`examples/brain/`](examples/brain/) for a small made-up brain with one proj
 **Rules**: [`CLAUDE.md`](CLAUDE.md). The working agreements and a plain-writing style. The installer imports it
 into your global `~/.claude/CLAUDE.md`, so every project gets it.
 
-**Skills** (`/harness:<name>`), 20 of them:
+**Skills** (`/harness:<name>`), 24 of them:
 
 | Group | Skills |
 |---|---|
 | The loop | `plan-step`, `build-card`, `baton`, `retro`, `startup`, `close` (suggests ending a session, then runs the closing ritual), `grow` (one script first, move up a stage only when it gets messy) |
 | Keeping it tidy | `learn` (route a lesson to the right place), `new-rule` (the check before any "always/never"), `doc-edits`, `commit`, `new-project` |
-| Quality | `visual-check` (look at the screen, not just the tests), `licence-check` (assets, code, datasets, model weights), `library-check` (a call's contract vs the installed version), `python-conventions`, `python-design-patterns` |
-| ML / CV | `ml-cv`: defaults for data, models, training and evaluation, for projects marked `Project type: ml-cv` |
+| Quality | `bug-hunt` (my debugging routine: Claude follows it, coaches me through it, or we hunt apart and compare notes), `visual-check` (look at the screen, not just the tests), `licence-check` (assets, code, datasets, model weights), `library-check` (a call's contract vs the installed version), `python-conventions`, `python-design-patterns`, `readable-code` (names, spacing and comments a reviewer reads once) |
+| Data and ML / CV | `eda` (raw data first, one example before the loop, a claim is a finding only after its check ran), `ml-cv`: defaults for data, models, training and evaluation, for projects marked `Project type: ml-cv` |
+| Writing | `written-for-humans` (reports, hand-overs, READMEs: name the reader first, inform instead of instruct) |
 | Research and notes | `research-step` (literature research: find, pick five, compare, find the gaps), `dev-journal` (learnings into your own notes, in your own style) |
+
+**Debugging like backpropagation.** `bug-hunt` is built on the analogy I find the most fitting. A neural network learns by backpropagation: it starts at the error in its output and passes it backwards, layer by layer, to find which part caused it. I debug the same way. I start at the wrong value, step one hop back to where it came from, and check it there. If it's still wrong, I step back again. The first hop where the value is right marks the spot: the bug sits between that hop and the next one. The alternative is guessing a cause, patching it and rerunning, which is guessing forwards, and that's where hours go.
 
 **Hooks**: the daily start-up, an activity stamp, and a guard that asks before risky commands (`git stash`,
 `git add -A`, force pushes, `sed -i`) or before touching credentials.
