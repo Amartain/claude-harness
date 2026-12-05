@@ -2,6 +2,14 @@
 
 The plugin's version is in `plugin/.claude-plugin/plugin.json`. After a bump, run `/plugin update` in Claude Code.
 
+## 0.4.3 · 2026-12-05
+
+- New skill `socratic-mentor`: teach by questions. Inspired by and adapted from
+  [socrates-skill](https://github.com/bevibing/socrates-skill) by RoundTable02 (MIT; source and licence in the
+  skill's `SOURCE.md`). The owner's words set the help: `answer` (one rung: the source, then a concept hint, then
+  the small answer), `lecture` (a university lecture), `baby steps` (intuition videos). Sources, offered with the
+  question: the paper section, the function's docs page and its source lines at the installed version's tag.
+
 ## 0.4.2 · 2026-12-02
 
 - `commit`: a README-only change also goes to `main` (matches the new line under "Work on `dev`" in CLAUDE.md).
