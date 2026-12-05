@@ -2,6 +2,10 @@
 
 The plugin's version is in `plugin/.claude-plugin/plugin.json`. After a bump, run `/plugin update` in Claude Code.
 
+## 0.4.2 · 2026-12-02
+
+- `commit`: a README-only change also goes to `main` (matches the new line under "Work on `dev`" in CLAUDE.md).
+
 ## 0.4.1 · 2026-12-01
 
 - NO FOMO, start-up hook: in the first session of the day it names the owner's queue (`queue` in harness.toml):

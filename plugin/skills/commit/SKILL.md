@@ -6,6 +6,7 @@ description: Commit in a project repo safely - check the branch and every staged
 # Commit a project
 
 1. `git branch --show-current`. On `main`: switch to `dev`. Merging into `main` and tagging only when the owner asks.
+   A README-only change also goes to `main` (see CLAUDE.md, Work on `dev`).
 2. `git status --short`. Stage files by name. Never `git add -A` or `git add .` blind.
 3. Check each staged path. Only the project belongs in git:
    - Not docs, CLAUDE.md or `.claude/` (they live in the brain).

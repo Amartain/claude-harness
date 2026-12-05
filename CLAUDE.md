@@ -81,6 +81,7 @@
   repo. The owner's own tooling goes in `.git/info/exclude`. Before any commit, run `/harness:commit`.
 - **Ask before creating a new doc file in a project repo**, naming the file and why. (The brain needs no ask.)
 - **Work on `dev`.** `main` carries releases. Merging into `main` and tagging happen only when the owner asks.
+  A README-only change goes to `main` too, in the same commit job (fast-forward when `dev` has nothing unreleased).
 - **Harness commits at session end.** Agreed harness edits are applied as they come; the harness is committed once,
   on `dev`, at session end, after every harness change of the session is agreed. The brain holds the proposals and
   reasons meanwhile.
