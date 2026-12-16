@@ -96,7 +96,8 @@
   that ends a session or a plan, and before saying done. Always say which checks ran.
 - **Regression tests must catch the bug.** Run a new bug test once against the old code; it must fail there.
 - **Look at visual work.** Before a card that changes the screen is done, run `/harness:visual-check`. Green data
-  tests do not show a broken screen.
+  tests do not show a broken screen. Open the first render on the owner's screen at once, before fixing it. Creative
+  work gets one approved sketch before anything expensive or delegated.
 - **Licences.** Before using an icon, font, image, sound, dataset or model weights, run `/harness:licence-check`.
 - **Time estimates** come with every plan, per card and in total, wall-clock with test runs. Calibrate against the
   brain's `estimates.csv` (`tools/calibrate.py`): first instincts have run about 3x too long, small visual cards 5x.
